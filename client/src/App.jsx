@@ -1,14 +1,25 @@
-import {BrowserRouter, Routes, Route} from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { PublicRouter } from './router/PublicRouter'
 import { Index } from './pages/Index'
 import { Task } from './pages/Task'
+import { TaskNew } from './components/TaskNew'
+import { TaskEdit } from './components/TaskEdit'
+import { Dashboard } from './pages/Dashboard'
 
 export const App = () => {
   return (
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route path="/" element={<Index />} />
-        <Route path="/task" element={<Task />} />
+
+        <Route element={<PublicRouter />}>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/task" element={<Task />} />
+          <Route path="/task-new" element={<TaskNew />} />
+          <Route path="/task-edit/:id" element={<TaskEdit />} />
+        </Route>
+
       </Routes>
-    </BrowserRouter>
+    </Router>
   )
 }
