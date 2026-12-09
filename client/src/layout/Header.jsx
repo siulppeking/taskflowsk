@@ -1,6 +1,18 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
+import { useState } from "react";
 
 export const Header = () => {
+
+    const navigate = useNavigate();
+
+    const [title, setTitle] = useState('');
+
+    const handleSearch = async (e) => {
+        e.preventDefault();
+        if (title.trim() === '') return;
+        navigate(`/search?title=${title}`);
+    }
+
     return (
         <nav>
             <figure>
@@ -12,9 +24,11 @@ export const Header = () => {
                 <li><Link to="/task">Task</Link></li>
             </ul>
 
-            <div>
-                <button>Login</button>
-            </div>
+            <form onSubmit={handleSearch}>
+                <input type="text" name="title" value={title} onChange={(e) => setTitle(e.target.value)} 
+                placeholder="Search by Title"/>
+                <button>Search</button>
+            </form>
         </nav>
     )
 }
