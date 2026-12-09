@@ -22,17 +22,33 @@ const createTask = async (req, res) => {
     try {
         const { title, description, priority, dueDate, status } = req.body;
 
-        const newTask = new Task({
-            title,
-            description: description || null,
-            priority,
-            dueDate: dueDate || null,
-            status,
-        });
+        if(priority && !['low', 'medium', 'high'].includes(priority)) {
+            return res.status(400).json({ message: "Priority must be one of the following: low, medium, high" });
+        }
+
+        if(dueDate && isNaN(Date.parse(dueDate))) {
+            return res.status(400).json({ message: "Due date must be a valid date" });
+        }
 
         if (dueDate && new Date(dueDate) < new Date()) {
             return res.status(400).json({ message: "Due date cannot be in the past" });
         }
+
+        if(status && !['pending', 'in-progress', 'completed'].includes(status)) {
+            return res.status(400).json({ message: "Status must be one of the following: pending, in-progress, completed" });
+        }
+
+        const newTask = new Task({
+            title,
+            description: description || null,
+            priority: priority || undefined,
+            dueDate: dueDate || null,
+            status: status || undefined,
+        });
+
+        console.log(newTask);
+        
+
 
         const savedTask = await newTask.save();
 
