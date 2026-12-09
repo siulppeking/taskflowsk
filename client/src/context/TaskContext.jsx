@@ -38,6 +38,7 @@ export const TaskProvider = ({ children }) => {
     const createTask = async (taskData) => {
         try {
             setIsSubmitting(true);
+            setError(null);
             const newTask = await createTaskService(taskData);
             return newTask;
         } catch (error) {

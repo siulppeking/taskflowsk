@@ -14,20 +14,13 @@ const createTaskValidator = [
         .withMessage('Description must be at most 500 characters'),
 
     body('priority')
-        .optional()
-        .isIn(['low', 'medium', 'high'])
-        .withMessage('Priority must be one of the following: low, medium, high'),
+        .optional(),
 
     body('dueDate')
-        .optional()
-        .isISO8601()
-        .toDate()
-        .withMessage('Due date must be a valid date'),
+        .optional(),
 
     body('status')
-        .optional()
-        .isIn(['pending', 'in-progress', 'completed'])
-        .withMessage('Status must be one of the following: pending, in-progress, completed'),
+        .optional(),
 
     validateFields
 ];
